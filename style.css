@@ -1,0 +1,296 @@
+/* General Styles */
+body {
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e6e6fa, #fffacd); /* Lavender to Light Yellow Gradient */
+    color: #333;
+    overflow-x: hidden;
+}
+
+.birthday-greeting {
+    background-color: #b0dda0; /* Plum */
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    animation: pulse 2s infinite alternate;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.birthday-greeting h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3em;
+    margin: 0;
+}
+
+.animated-section {
+    padding: 50px 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animated-section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    color: #e5cc5d; /* Blue Violet */
+    text-align: center;
+    margin-bottom: 30px;
+    animation: sparkle 1.5s ease-in-out infinite alternate;
+}
+
+.poem-container, .feelings-container, .feedback-container {
+    background-color: rgba(126, 212, 236, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.poem p, .feelings p {
+    line-height: 1.6;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+}
+
+.turquise-bg {
+    background-color: #e6e6fa;
+}
+
+.yellow-bg {
+    background-color: #fffacd;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+@keyframes flow-in {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.animated-text.flow-in p {
+    animation: flow-in 1s ease-out forwards;
+    animation-delay: calc(0.2s * var(--index));
+}
+
+.animated-text.flow-in p {
+    counter-increment: item;
+    animation-delay: calc(0.3s * (counter(item) - 1));
+}
+
+.poem p {
+    --index: initial; /* Reset counter for poem */
+    animation: flow-in 1.2s ease-out forwards;
+    animation-delay: calc(0.5s * var(--line-index));
+}
+
+.poem {
+    counter-reset: line-number;
+}
+
+.poem p {
+    counter-increment: line-number;
+    --line-index: counter(line-number);
+}
+
+@keyframes slide-up {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.animated-text.slide-up {
+    animation: slide-up 1s ease-out forwards;
+}
+
+.characters-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 30px;
+}
+
+.animated-character {
+    max-width: 300px;
+    height: auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+.float-left {
+    animation-direction: alternate;
+}
+
+.float-right {
+    animation-direction: alternate-reverse;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20px); }
+}
+
+.song-player {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+#feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#feedback-text {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+#feedback-form button {
+    background-color: #17bce1; /* sky blue */
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+#feedback-form button:hover {
+    background-color: #32a5cc; /*sky blue */
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 5px #8dde5e; }
+    to { box-shadow: 0 0 15px #37dd15, 0 0 30px #e6e6fa; }
+}
+
+#feedback-message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.feedback-success {
+    background-color: #90ee90; /* Light Green */
+    color: #228b22; /* Forest Green */
+}
+
+.feedback-error {
+    background-color: #ffdddd;
+    color: #2a42e0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #30d3bd;
+    color: white;
+    font-size: 0.9em;
+}
+
+/* Keyframe for Sparkle */
+@keyframes sparkle {
+    0% { color: #9cd82d; text-shadow: none; }
+    50% { color: #231498; text-shadow: 0 0 10px #8dd6ea; }
+    100% { color: #18d31f; text-shadow: none; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .birthday-greeting h1 {
+        font-size: 2.5em;
+    }
+    h2 {
+        font-size: 2em;
+    }
+    .characters-container {
+        flex-direction: column;
+    }
+    .animated-character {
+        max-width: 80%;
+        margin-bottom: 20px;
+    }
+}
+
+/* Initial state for scroll reveal */
+.animated-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animated-section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Style the poem lines for individual animation */
+.poem p {
+    opacity: 0;
+    transform: translateY(20px);
+    animation-fill-mode: forwards;
+}
+.animated-text.flow-in p {
+    opacity: 0;
+    transform: translateY(20px);
+    animation-fill-mode: forwards;
+}
+.animated-text.slide-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation-fill-mode: forwards;
+}
+/* Ensure animated characters are visible initially */
+.animated-character {
+    opacity: 1; /* Make them visible from the start */
+}
+.float-left {
+    animation-direction: alternate;
+    animation-delay: 0.5s; /* Staggered start */
+}
+
+.float-right {
+    animation-direction: alternate-reverse;
+    animation-delay: 1s; /* Further staggered start */
+}
+/* Style for the feedback message area */
+#feedback-message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+#feedback-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
